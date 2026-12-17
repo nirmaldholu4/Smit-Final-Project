@@ -42,7 +42,6 @@
 > [!NOTE]
 > The frontend is built with **React.js** and the backend with **Node.js**. **MongoDB Atlas** is planned for cloud database connectivity.
 
-
 <a id="features"></a>
 
 ## ✨ Key Features
