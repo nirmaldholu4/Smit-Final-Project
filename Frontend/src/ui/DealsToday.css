@@ -1,0 +1,158 @@
+.deals-today {
+  --deal-gap: 30px;
+  --deal-per-view: 4;
+  --deal-text: #111;
+  --deal-muted: #777;
+  --deal-image-bg: #f4f4f4;
+  font-family: "Montserrat", "Segoe UI", system-ui, sans-serif;
+}
+
+.deals-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--deal-text);
+}
+
+.deals-carousel {
+  width: 100%;
+  padding: 0;
+}
+
+.deals-track {
+  display: flex;
+  gap: var(--deal-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.deals-track::-webkit-scrollbar {
+  display: none;
+}
+
+.deal-card {
+  flex: 0 0 calc(
+    (100% - (var(--deal-per-view) - 1) * var(--deal-gap)) / var(--deal-per-view)
+  );
+  scroll-snap-align: start;
+}
+
+.deal-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.deal-image {
+  background: var(--deal-image-bg);
+  margin-bottom: 1.5rem;
+}
+
+.deal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.deal-title {
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--deal-muted);
+  margin: 0 0 0.35rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.deal-link:hover .deal-title,
+.deal-link:focus-visible .deal-title {
+  color: var(--deal-text);
+}
+
+.deal-price-row {
+  font-size: 1rem;
+  color: var(--deal-text);
+}
+
+.deal-price-old {
+  color: var(--deal-muted);
+}
+
+.deals-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 1.1rem;
+  color: var(--deal-text);
+  background: transparent;
+  border: 0;
+}
+
+.deals-arrow:hover {
+  color: #000;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.deals-arrow:focus-visible {
+  outline: 2px solid var(--deal-text);
+  outline-offset: 2px;
+}
+
+.deals-arrow-left {
+  left: 0;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.deals-arrow-right {
+  right: 0;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+@media (min-width: 992px) {
+  .deals-arrow-left {
+    left: -20px;
+    background: transparent;
+  }
+
+  .deals-arrow-right {
+    right: -20px;
+    background: transparent;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .deals-today {
+    --deal-per-view: 3;
+    --deal-gap: 20px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .deals-today {
+    --deal-per-view: 2;
+    --deal-gap: 16px;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .deals-today {
+    --deal-per-view: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deals-track {
+    scroll-behavior: auto;
+  }
+}

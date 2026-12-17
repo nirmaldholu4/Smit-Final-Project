@@ -1,0 +1,254 @@
+.bsl-section {
+  --bsl-gap: 30px;
+  --bsl-per-view: 4;
+  --bsl-text: #111;
+  --bsl-muted: #777;
+  --bsl-blue: #6fbcf5;
+  --bsl-bg: #f4f4f4;
+  padding: 36px 0;
+  font-family: "Montserrat", "Segoe UI", system-ui, sans-serif;
+}
+
+.bsl-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--bsl-text);
+}
+
+.bsl-heading::before,
+.bsl-heading::after {
+  content: "";
+  flex: 0 0 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--bsl-blue);
+}
+
+.bsl-carousel {
+  position: relative;
+}
+
+.bsl-track {
+  display: flex;
+  gap: var(--bsl-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.bsl-track::-webkit-scrollbar {
+  display: none;
+}
+
+.bsl-card {
+  flex: 0 0 calc(
+    (100% - (var(--bsl-per-view) - 1) * var(--bsl-gap)) / var(--bsl-per-view)
+  );
+  scroll-snap-align: start;
+}
+
+.bsl-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bsl-image {
+  aspect-ratio: 1 / 1;
+  background: var(--bsl-bg);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.bsl-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.bsl-title {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--bsl-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bsl-link:hover .bsl-title,
+.bsl-link:focus-visible .bsl-title {
+  color: var(--bsl-text);
+}
+
+.bsl-price-row {
+  font-size: 0.78rem;
+  color: var(--bsl-text);
+}
+
+.bsl-price-old {
+  color: var(--bsl-muted);
+}
+
+.bsl-arrow {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  font-size: 1.05rem;
+  color: var(--bsl-text);
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+}
+
+.bsl-arrow:hover {
+  color: #000;
+}
+
+.bsl-arrow:focus-visible {
+  outline: 2px solid var(--bsl-text);
+  outline-offset: 2px;
+}
+
+.bsl-arrow-left {
+  left: 0;
+}
+
+.bsl-arrow-right {
+  right: 0;
+}
+
+@media (min-width: 992px) {
+  .bsl-arrow {
+    background: transparent;
+  }
+
+  .bsl-arrow-left {
+    left: -20px;
+  }
+
+  .bsl-arrow-right {
+    right: -20px;
+  }
+}
+
+.bsl-banners {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 15px;
+  margin-top: 48px;
+}
+
+.bsl-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 90px;
+  padding: 0 30px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.bsl-banner-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bsl-banner-text strong {
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.bsl-banner-text span {
+  font-size: 0.68rem;
+}
+
+.bsl-delivery {
+  background: var(--bsl-bg);
+  color: var(--bsl-text);
+}
+
+.bsl-delivery img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 42%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 65%;
+  mix-blend-mode: multiply; 
+}
+
+.bsl-pickup {
+  background: var(--bsl-blue);
+  color: #fff;
+}
+
+.bsl-pickup .bsl-banner-text strong {
+  font-weight: 700;
+}
+
+.bsl-truck {
+  position: absolute;
+  right: 18px;
+  bottom: -14px;
+  font-size: 5.5rem;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.bsl-banner:focus-visible {
+  outline: 2px solid var(--bsl-text);
+  outline-offset: 2px;
+}
+
+@media (max-width: 991.98px) {
+  .bsl-section {
+    --bsl-per-view: 3;
+    --bsl-gap: 20px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .bsl-section {
+    --bsl-per-view: 2;
+    --bsl-gap: 16px;
+  }
+
+  .bsl-banners {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .bsl-section {
+    --bsl-per-view: 1;
+  }
+
+  .bsl-heading {
+    font-size: 0.65rem;
+  }
+}
